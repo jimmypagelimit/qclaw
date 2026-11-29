@@ -4804,7 +4804,7 @@ INSERT INTO "albums" VALUES(601,'Songs of a Lost World','The Cure','UK','欧美'
 INSERT INTO "albums" VALUES(602,'The Glow, Pt. 2','The Microphones','US','欧美','Indie Rock',NULL,NULL,0,'2026-07-20','Pancamama','/covers/602-The Microphones-The Glow_ Pt. 2.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2001,'Lo-Fi Indie',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(603,'Confessions II','Madonna',NULL,NULL,'Pop',NULL,NULL,0,NULL,'Warner Records','/covers/603-Madonna-Confessions II.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(604,'Lover Man','Nando Garcia',NULL,NULL,'Alternative',NULL,NULL,0,NULL,'Independent','/covers/604-Nando Garcia-Lover Man.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
-INSERT INTO "albums" VALUES(605,'Todo Salio Bien en la Sencilla Villa Quien','sueter7',NULL,NULL,'Indie Rock',NULL,NULL,0,NULL,'1/4 Compania Discos','/covers/605-sueter7-Todo Salio Bien en la Sencilla Villa Quien.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(605,'Todo Salio Bien en la Sencilla Villa Quien','sueter7',NULL,NULL,'Indie Rock',NULL,NULL,0,'2026-11-23','1/4 Compania Discos','/covers/605-sueter7-Todo Salio Bien en la Sencilla Villa Quien.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(606,'Role Model Hermit','mary in the junkyard','英国',NULL,'Indie Rock',NULL,NULL,0,NULL,'AMF Records (Island EMI UK/Island UK)','/covers/606-mary in the junkyard-Role Model Hermit.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Art Pop',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(607,'Blur','Blur','英国',NULL,'Alternative Rock',NULL,NULL,0,NULL,NULL,'/covers/607-Blur-Blur.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1997,'Britpop',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(608,'If You''re Feeling Sinister','Belle and Sebastian','英国',NULL,'Indie Pop',NULL,NULL,0,'2026-11-02',NULL,'/covers/608-Belle and Sebastian-If You''re Feeling Sinister.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1996,'Indie Folk',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
@@ -4893,13 +4893,25 @@ INSERT INTO "albums" VALUES(690,'王国 Darktopia','陈惠婷','中国','台湾'
 INSERT INTO "albums" VALUES(691,'The Point of No Return','Dummy Toys',NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29','Laibixi Records','Dummy Toys - The Point of No Return.jpg','24:44',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(692,'知人','Tizzy Bac',NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29','相信音乐','Tizzy Bac - 知人.jpg','53:55',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2018,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(693,'sunset blush','Sadness',NULL,NULL,'Alternative',NULL,NULL,NULL,'2026-10-29','sadness','Sadness - sunset blush.jpg','37:38',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
-INSERT INTO "albums" VALUES(694,'you made me / skin on linen','PISS','加拿大',NULL,'噪音摇滚',NULL,NULL,NULL,'2026-11-02','Sub Pop / Paper Bag Records',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(694,'you made me / skin on linen','PISS','加拿大',NULL,'噪音摇滚',NULL,NULL,NULL,'2026-11-02','Sub Pop / Paper Bag Records','/covers/694-PISS-you made me - skin on linen.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(695,'Mind Palace','钱润玉',NULL,NULL,'另类音乐',NULL,NULL,NULL,'2026-11-05','Down To Top','/covers/6822701468-钱润玉-Mind Palace.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(696,'Save As','Ex:Re',NULL,NULL,'Alternative',NULL,NULL,NULL,'2026-11-05','4AD','/covers/6805069535-ExRe-Save-As.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(697,'天使音乐','汪川',NULL,NULL,'Pop',NULL,NULL,NULL,'2026-11-11',NULL,'/covers/wangchuan-hint-notes.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(698,'Caminhos de Água','Kaatayra','巴西',NULL,'Death Metal/Black Metal',NULL,NULL,NULL,'2026-05-13',NULL,'/covers/kaatayra-caminhos-de-agua.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,'Caio Lemos',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(699,'痛/快','反返',NULL,NULL,'另类音乐',NULL,NULL,NULL,'2026-11-14',NULL,'/covers/fanfan-tong-kuai-2026.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(700,'At Work In The Fields Of The Bomb','Deafheaven','US','North America',NULL,NULL,'Deafheaven 2026年惊喜发行EP，3首约23分钟。标题与概念取自Robert Del Tredici记录核武器生产的摄影集，由Arthur Rizk制作。',0,NULL,'Roadrunner Records','/covers/700-Deafheaven-At Work In The Fields Of The Bomb.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Black Metal/Post-Metal','Arthur Rizk',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(701,'车祸的幸福','触发器 [Trigger]','中国','武汉','Indie Rock',NULL,NULL,NULL,'2026-11-19',NULL,'/covers/701-触发器Trigger-车祸的幸福.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Alternative Rock / Post-Hardcore / Post-Rock','张醒婵',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(702,'Frailty','Jane Remover','US','North America','Electronic',NULL,NULL,NULL,'2026-11-19','deadAir','/covers/702-JaneRemover-Frailty.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2021,'Digicore / Hyperpop / Emo / Glitch Pop / Shoegaze','Jane Remover',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(703,'The Boy With the Arab Strap','Belle and Sebastian','英国',NULL,'Indie Pop',NULL,NULL,0,'2026-11-23',NULL,'/covers/703-Belle and Sebastian-The Boy With the Arab Strap.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1998,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(704,'Dos Criaturas','Ramper','西班牙',NULL,'Indie Rock',NULL,NULL,0,'2026-11-23','Humo Internacional','/covers/704-Ramper-Dos Criaturas.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(705,'"Heroes"','David Bowie','英国',NULL,'Art Rock',NULL,NULL,0,'2026-11-23','RCA唱片','/covers/705-David Bowie-Heroes.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1977,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(706,'Reveal','R.E.M.','美国',NULL,'Alternative Rock',NULL,NULL,0,'2026-11-23','Warner Bros. Records','/covers/706-R.E.M.-Reveal.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2001,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(707,'2022 wasted','河南说唱之神','中国',NULL,'Hip-Hop/Rap',NULL,NULL,0,'2026-11-23','AYO!','/covers/707-河南说唱之神-2022 wasted.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(708,'商业与玩法','卡力老虎','中国',NULL,'Hip-Hop/Rap',NULL,NULL,0,'2026-11-23','INDE company x 炙热计划','/covers/708-卡力老虎-商业与玩法.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(709,'草木一生','李建傧','中国',NULL,'Chinese Folk Music',NULL,NULL,0,'2026-11-23','河音乐','/covers/709-李建傧-草木一生.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2010,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(710,'月照空花','李建傧','中国',NULL,'Chinese Folk Music',NULL,NULL,0,'2026-11-23','河音乐','/covers/710-李建傧-月照空花.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2012,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(711,'一尘半梦','李建傧','中国',NULL,'Chinese Folk Music',NULL,NULL,0,'2026-11-23',NULL,'/covers/711-李建傧-一尘半梦.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2016,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(712,'Cute & Anxiety','Yves','South Korea',NULL,'Electronic',NULL,'Yves 2026 年第二张 EP，主打歌 Polaroid，五首曲目融合车库摇滚、Trip-hop 与 House。',0,'2026-11-29','PAIX PER MIL','/covers/712-Yves-Cute & Anxiety.jpg','13:55',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Garage Rock / Trip-hop / House',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 CREATE TABLE albums_2024 (
                         album_id INTEGER PRIMARY KEY AUTOINCREMENT,
                         album_name TEXT NOT NULL,
@@ -8307,6 +8319,25 @@ INSERT INTO "listen_history" VALUES(3130,697,'2026-11-15',2026,'','');
 INSERT INTO "listen_history" VALUES(3131,524,'2026-11-15',2026,'','');
 INSERT INTO "listen_history" VALUES(3132,697,'2026-11-17',2026,'','opencode');
 INSERT INTO "listen_history" VALUES(3133,700,'2026-11-17',2026,'','opencode');
+INSERT INTO "listen_history" VALUES(3134,701,'2026-11-19',2026,'','');
+INSERT INTO "listen_history" VALUES(3135,701,'2026-11-19',2026,'','');
+INSERT INTO "listen_history" VALUES(3136,702,'2026-11-19',2026,'','');
+INSERT INTO "listen_history" VALUES(3137,703,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3138,605,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3139,704,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3140,608,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3141,705,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3142,608,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3143,706,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3144,707,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3145,708,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3146,709,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3147,190,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3148,710,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3149,711,'2026-11-23',2026,'','');
+INSERT INTO "listen_history" VALUES(3150,706,'2026-11-24',2026,'','');
+INSERT INTO "listen_history" VALUES(3151,712,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3152,706,'2026-11-29',2026,'','');
 CREATE TABLE review_contents (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     review_id INTEGER NOT NULL,
@@ -15461,16 +15492,29 @@ INSERT INTO "tracks" VALUES(8335,697,12,'午睡曲',204028,1,'netease','2026-11-
 INSERT INTO "tracks" VALUES(8336,697,13,'晚餐见',300000,1,'netease','2026-11-17 21:55:17','汪川/天使音乐/13. 晚餐见.txt','汪川/天使音乐/13. 晚餐见.lrc');
 INSERT INTO "tracks" VALUES(8337,697,14,'风筝挽歌',185000,1,'netease','2026-11-17 21:55:17','汪川/天使音乐/14. 风筝挽歌.txt','汪川/天使音乐/14. 风筝挽歌.lrc');
 INSERT INTO "tracks" VALUES(8338,697,15,'小节目3',47033,1,'netease','2026-11-17 21:55:17','汪川/天使音乐/15. 小节目3.txt',NULL);
+INSERT INTO "tracks" VALUES(8339,702,1,'Goldfish',181043,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8340,702,2,'Your Clothes',254657,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8341,702,3,'Misplace',233783,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8342,702,4,'Pretender',221458,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8343,702,5,'Search Party',298182,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8344,702,6,'Buzzcut, Daisy',150503,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8345,702,7,'Movies For Guys',345796,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8346,702,8,'Kodak Moment',367135,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8347,702,9,'Can You Tell?',208740,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8348,702,10,'How To Lie',225419,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8349,702,11,'Champ',376837,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8350,702,12,'Eyes Off the Wheel, I''m a Star',233950,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8351,702,13,'Let''s Go Home',332563,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
 DELETE FROM "sqlite_sequence";
 INSERT INTO "sqlite_sequence" VALUES('albums',672);
-INSERT INTO "sqlite_sequence" VALUES('tracks',8338);
+INSERT INTO "sqlite_sequence" VALUES('tracks',8351);
 INSERT INTO "sqlite_sequence" VALUES('albums_2024',261);
 INSERT INTO "sqlite_sequence" VALUES('albums_2025',415);
 INSERT INTO "sqlite_sequence" VALUES('albums_2026',195);
 INSERT INTO "sqlite_sequence" VALUES('genres',368);
 INSERT INTO "sqlite_sequence" VALUES('styles',212);
 INSERT INTO "sqlite_sequence" VALUES('artists',331);
-INSERT INTO "sqlite_sequence" VALUES('listen_history',3133);
+INSERT INTO "sqlite_sequence" VALUES('listen_history',3152);
 INSERT INTO "sqlite_sequence" VALUES('album_genres',821);
 INSERT INTO "sqlite_sequence" VALUES('album_styles',543);
 INSERT INTO "sqlite_sequence" VALUES('external_ratings',280);
