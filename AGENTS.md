@@ -258,3 +258,36 @@ curl -s "https://itunes.apple.com/search?term=艺术家名&entity=album&limit=5"
 # 下载封面
 curl -s -o "public/covers/ID-艺术家-专辑名.jpg" "封面URL"
 ```
+
+
+## qclaw 近期改造维护补充（2026-10-31）
+
+以下根据本地代码与提交核对；涉及旧文档中数据库持久化、停服和随机种子的说明，以本节为准。
+
+### A 项目：唱片档案界面
+- 2026-10-19 已改为侧边导航、收藏索引、统计侧栏和展开内页。维护前先读 `tasks/2026-05-12-long-term-project/album-tracker/docs/视觉改造说明.md`（相对 `/root/qclaw`）。
+- 页面入口是 `public/index.html`，样式按 `style.css` → `exhibition.css` → `layout.css` 加载，均在 `public/css/`；后面的样式会覆盖前面，调整布局前先定位实际生效规则。
+- 交互入口为 `public/js/app.js`；视觉调整须保留搜索、筛选、排序、分页、收听操作和歌词阅读。验证应覆盖桌面及手机宽度、展开详情、空结果和长专辑名；只看首页截图不足以验证交互。
+
+### 数据库持久化与多服务共存（纠正旧说明）
+- A 项目仍用 sql.js 将数据库载入内存。现有专辑新增、修改、删除及收听 API 会调用 `saveDatabase()` 落盘，正常 API 写入无需靠重启保存。
+- Python sqlite3 等外部工具直写前，必须先停止 A 项目进程，再备份、修改 `music`、校验完整性并重启；不能先改文件再停服。运行中的旧内存副本可能在下次 API 保存时覆盖外部变更。
+- 停服先用 `ss -ltnp` 定位 3456 对应 PID，核实进程后只 `kill` 该 PID。不要用 `pkill -x node` 杀掉所有 Node 服务，也不要用可能匹配执行 shell 的 `pkill -f`；lyricsscroll 等服务需独立运行。
+- 数据变更完成后核对 API 回读、磁盘记录和 `PRAGMA integrity_check`，并按原规则同步 SQL 导出及 Git。不要将工作区里已有的无关数据库修改一起提交。
+
+### V 项目：V7 已落地
+- 静态脚本 `_gen_batch_bg_v7.py`，默认输出 `output/bg_v7/`，批量命名 `bg_v7_序号_原文件名.png`；动画脚本 `_gen_video_bg_v7.py`，默认输出 `output/video_v7/`，命名 `原文件名_v7.mp4`。两者都支持 `--test 文件` / `--input 目录` 和 `--output 目录`，批量不递归。
+- 已确认的构图：1920×1080，封面 x=180、y=265、550×550；全幅统一专辑主色，左右同等亮度处理，半露黑胶，右侧叠字建议从 x=1120 起。不在背景里预置标题、歌词或品牌文字。
+- V7 按封面像素的 SHA-256 生成颗粒，相同环境下跨进程、改文件名仍可复现。旧说明的 Python `hash(cover_path)` 不保证跨进程稳定，不应套用到 V7。
+- 动画固定背景、封面和高光，只让黑胶纹理与盘标旋转；默认无声 H.264 MP4、30fps、6 秒一圈。支持 `--fps 24|30|60`、`--turn-seconds`、`--loops`；帧率乘每圈秒数必须为整数。需要含 libx264 的 ffmpeg。
+- 批量继续用 nohup 后台跑并核对产物数量；视频成功后原子替换目标文件。回归命令（在 V 项目目录）：`python3 -m unittest discover -s tests -p 'test*bg_v7.py' -v`。详细用法见该目录 `README.md`。
+
+### 歌词补齐：避免错歌和假时间轴
+- 新版入口为 `/root/qclaw/tasks/lyrics-expert/fetch_lyrics_v3.py`。可先用 `--probe --limit 20` 只探测、不落盘；实际运行会直写音乐库，须遵守上述停服流程。
+- 搜索结果必须匹配目标曲目；匹配不到就换源或留空，禁止退回搜索结果第一首。Live、Demo、Remix 等版本共用歌词前要人工确认，搜索时剥离后缀不代表时间轴也能通用。
+- 只有含真实时间标签的歌词才可写为 `.lrc`；纯文本只写 `.txt`，不制造假 LRC。纯音乐、暂无歌词等占位内容不能当作有效歌词。
+- `tracks.lyrics_lrc_path` / `lyrics_text_path` 存相对歌词根目录的路径；重命名目录或文件时同步修正数据库引用，并检查文件实际存在。补齐保留已有有效字段，不因重新抓取清空它们。
+
+### lyricsscroll 是独立子模块
+- `/root/qclaw/lyricsscroll` 已通过 `.gitmodules` 纳入 qclaw，是独立 Git 仓库。修改后先在子模块提交并推送，再在父仓库提交、推送更新后的引用。
+- 父仓库状态显示 `m lyricsscroll` 表示子模块内部还有修改；父仓库提交不能代替子模块提交，操作前先检查两边状态，避免混入既有工作。
