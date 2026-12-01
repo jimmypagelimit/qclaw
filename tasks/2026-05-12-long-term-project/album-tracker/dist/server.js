@@ -218,7 +218,7 @@ app.get('/api/albums/:id/lyrics', (req, res) => {
         const dbTracks = (0, database_1.query)('SELECT track_number, track_name, lyrics_text_path, lyrics_lrc_path FROM tracks WHERE album_id = ? ORDER BY track_number', [Number(req.params.id)]);
         // 检查是否已有路径（说明该专辑已处理过）
         const hasPaths = dbTracks.some(t => t.lyrics_text_path || t.lyrics_lrc_path);
-        const lyricsRoot = path_1.default.join(__dirname, '..', '..', '..', 'lyrics-expert', 'lyrics');
+        const lyricsRoot = path_1.default.join(__dirname, '..', 'lyrics-expert', 'lyrics');
         if (hasPaths) {
             // 直接使用数据库路径读取文件（相对 lyricsRoot）
             const lyricsTracks = dbTracks.map(t => {

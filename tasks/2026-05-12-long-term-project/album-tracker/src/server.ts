@@ -280,7 +280,7 @@ app.get('/api/albums/:id/lyrics', (req, res) => {
     // 检查是否已有路径（说明该专辑已处理过）
     const hasPaths = dbTracks.some(t => t.lyrics_text_path || t.lyrics_lrc_path);
 
-    const lyricsRoot = path.join(__dirname, '..', '..', '..', 'lyrics-expert', 'lyrics');
+    const lyricsRoot = path.join(__dirname, '..', 'lyrics-expert', 'lyrics');
 
     if (hasPaths) {
       // 直接使用数据库路径读取文件（相对 lyricsRoot）

@@ -27,10 +27,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-DB = '/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker/music'
-ROOT = '/root/qclaw/tasks/lyrics-expert/lyrics'
-LOG = '/root/qclaw/tasks/lyrics-expert/fetch_log.json'
+BASE = Path(__file__).resolve().parent
+DB = str(BASE.parent / 'music')
+ROOT = str(BASE / 'lyrics')
+LOG = str(BASE / 'fetch_log.json')
 
 UA = 'lyricsscroll-fetch/3.0 (album-tracker lyrics pipeline)'
 WY_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'

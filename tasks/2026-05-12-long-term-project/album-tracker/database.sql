@@ -4850,7 +4850,7 @@ INSERT INTO "albums" VALUES(647,'在时间之河的另一端','胡海泉','CN',N
 INSERT INTO "albums" VALUES(648,'Commit Yourself Completely (Live)','Car Seat Headrest','US',NULL,'Indie Rock',NULL,NULL,0,NULL,NULL,'/covers/648-Car Seat Headrest-Commit Yourself Completely (Live).jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2019,'Indie Rock / Lo-fi',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(649,'The Joshua Tree','U2','IE',NULL,'Rock',NULL,NULL,0,NULL,NULL,'/covers/649-U2-The Joshua Tree.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1987,'Rock / Post-Punk',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(650,'Starving While Living','Car Seat Headrest','US',NULL,'Slacker Rock',NULL,NULL,1,'2026-09-17',NULL,'/covers/650-Car Seat Headrest-Starving While Living.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2012,'Slacker Rock / Noise Pop',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
-INSERT INTO "albums" VALUES(651,'MADLO: Influences','Car Seat Headrest','US',NULL,'Indie Rock',NULL,NULL,1,NULL,NULL,'/covers/651-Car Seat Headrest-MADLO Influences.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2021,'Indie Rock / Cover EP',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(651,'MADLO: Influences','Car Seat Headrest','US',NULL,'Indie Rock',NULL,NULL,1,'2026-08-28',NULL,'/covers/651-Car Seat Headrest-MADLO Influences.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2021,'Indie Rock / Cover EP',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(652,'The Dark','Chelsea Wolfe','US',NULL,'Darkwave',NULL,NULL,1,NULL,NULL,'/covers/652-Chelsea Wolfe-The Dark.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Darkwave / Gothic Rock',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(653,'When the Pawn...','Fiona Apple','US',NULL,'Singer-Songwriter',NULL,NULL,0,NULL,NULL,'/covers/653-Fiona Apple-When the Pawn.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,1999,'Singer-Songwriter / Piano Rock',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(654,'It Goes On','Westside Cowboy','US',NULL,'Country',NULL,NULL,0,NULL,NULL,'/covers/654-Westside Cowboy-It Goes On.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Post-Punk / Indie Rock',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
@@ -4912,6 +4912,9 @@ INSERT INTO "albums" VALUES(709,'草木一生','李建傧','中国',NULL,'Chines
 INSERT INTO "albums" VALUES(710,'月照空花','李建傧','中国',NULL,'Chinese Folk Music',NULL,NULL,0,'2026-11-23','河音乐','/covers/710-李建傧-月照空花.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2012,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(711,'一尘半梦','李建傧','中国',NULL,'Chinese Folk Music',NULL,NULL,0,'2026-11-23',NULL,'/covers/711-李建傧-一尘半梦.jpg',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2016,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 INSERT INTO "albums" VALUES(712,'Cute & Anxiety','Yves','South Korea',NULL,'Electronic',NULL,'Yves 2026 年第二张 EP，主打歌 Polaroid，五首曲目融合车库摇滚、Trip-hop 与 House。',0,'2026-11-29','PAIX PER MIL','/covers/712-Yves-Cute & Anxiety.jpg','13:55',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,'Garage Rock / Trip-hop / House',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(713,'活着的副作用','LAWA','中国','台湾','Mandopop',NULL,NULL,NULL,'2026-11-29',NULL,'/covers/713-LAWA-活着的副作用.jpg','37:14',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
+INSERT INTO "albums" VALUES(714,'Traitors to the Human Cause','Mgła','波兰',NULL,'Black Metal',NULL,'波兰黑金属二人组 Mgła 的第五张全长专辑，2026年11月24日由 No Solace 惊喜发行，共7首约42分钟，距上一张《Age of Excuse》七年。',0,NULL,'No Solace','/covers/714-Mgła-Traitors to the Human Cause.jpg','42:02',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'023f94a7-70c8-4cbc-8efa-2587dbff9ef2','active');
+INSERT INTO "albums" VALUES(715,'请相信都会好的','火星电台','中国',NULL,'Mandopop',NULL,'火星电台2026年新专辑，收录9首录音室作品及5首现场版 Bonus Tracks，2026年11月25日发行。',0,'2026-12-01','北京百沐娱乐文化传媒有限公司','/covers/715-火星电台-请相信都会好的.jpg','62:57',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,2026,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'active');
 CREATE TABLE albums_2024 (
                         album_id INTEGER PRIMARY KEY AUTOINCREMENT,
                         album_name TEXT NOT NULL,
@@ -8338,6 +8341,13 @@ INSERT INTO "listen_history" VALUES(3149,711,'2026-11-23',2026,'','');
 INSERT INTO "listen_history" VALUES(3150,706,'2026-11-24',2026,'','');
 INSERT INTO "listen_history" VALUES(3151,712,'2026-11-29',2026,'','');
 INSERT INTO "listen_history" VALUES(3152,706,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3153,704,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3154,651,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3155,713,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3156,713,'2026-11-29',2026,'','');
+INSERT INTO "listen_history" VALUES(3157,713,'2026-12-01',2026,'','');
+INSERT INTO "listen_history" VALUES(3158,715,'2026-12-01',2026,'','');
+INSERT INTO "listen_history" VALUES(3159,650,'2026-12-01',2026,'','');
 CREATE TABLE review_contents (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     review_id INTEGER NOT NULL,
@@ -15505,16 +15515,37 @@ INSERT INTO "tracks" VALUES(8348,702,10,'How To Lie',225419,1,'itunes','2026-11-
 INSERT INTO "tracks" VALUES(8349,702,11,'Champ',376837,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
 INSERT INTO "tracks" VALUES(8350,702,12,'Eyes Off the Wheel, I''m a Star',233950,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
 INSERT INTO "tracks" VALUES(8351,702,13,'Let''s Go Home',332563,1,'itunes','2026-11-19 23:12:28',NULL,NULL);
+INSERT INTO "tracks" VALUES(8352,714,1,'Feral Ape Reckoning',342337,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8353,714,2,'Trifles for an Extinction',362160,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8354,714,3,'Hair, Mud, Dirt',356113,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8355,714,4,'Say Yes To Woe',301099,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8356,714,5,'From Different Pits',311834,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8357,714,6,'Pawns of Transience',365533,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8358,714,7,'Traitors to the Human Cause',483307,1,'itunes','2026-12-01 21:47:08',NULL,NULL);
+INSERT INTO "tracks" VALUES(8359,715,1,'今夜星空只为你灿烂',285738,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8360,715,2,'Somewhere In Winter (失重)',248655,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8361,715,3,'到海边去',278837,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8362,715,4,'泥土',243471,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8363,715,5,'打坐',246558,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8364,715,6,'既要又要还要',255852,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8365,715,7,'Build a Starship for You',246992,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8366,715,8,'North Song',281416,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8367,715,9,'请相信都会好的',265655,1,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8368,715,1,'Somewhere In Winter(失重) [Live]',251796,2,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8369,715,2,'到海边去 (Live)',268845,2,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8370,715,3,'泥土 (Live)',260323,2,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8371,715,4,'Build a Starship for You (Live)',251275,2,'itunes','2026-12-01 21:54:12',NULL,NULL);
+INSERT INTO "tracks" VALUES(8372,715,5,'请相信都会好的 (Live)',391970,2,'itunes','2026-12-01 21:54:12',NULL,NULL);
 DELETE FROM "sqlite_sequence";
 INSERT INTO "sqlite_sequence" VALUES('albums',672);
-INSERT INTO "sqlite_sequence" VALUES('tracks',8351);
+INSERT INTO "sqlite_sequence" VALUES('tracks',8372);
 INSERT INTO "sqlite_sequence" VALUES('albums_2024',261);
 INSERT INTO "sqlite_sequence" VALUES('albums_2025',415);
 INSERT INTO "sqlite_sequence" VALUES('albums_2026',195);
 INSERT INTO "sqlite_sequence" VALUES('genres',368);
 INSERT INTO "sqlite_sequence" VALUES('styles',212);
 INSERT INTO "sqlite_sequence" VALUES('artists',331);
-INSERT INTO "sqlite_sequence" VALUES('listen_history',3152);
+INSERT INTO "sqlite_sequence" VALUES('listen_history',3159);
 INSERT INTO "sqlite_sequence" VALUES('album_genres',821);
 INSERT INTO "sqlite_sequence" VALUES('album_styles',543);
 INSERT INTO "sqlite_sequence" VALUES('external_ratings',280);

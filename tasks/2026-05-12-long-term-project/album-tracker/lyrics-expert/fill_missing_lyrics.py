@@ -5,10 +5,12 @@ L项目歌词补齐管道 v2（Linux 适配）
 保存 Artist/Album/NN. Track.lrc + .txt，更新数据库相对路径
 """
 import os, sys, json, time, re, socket, sqlite3, urllib.request, urllib.parse
+from pathlib import Path
 socket.setdefaulttimeout(8)
 
-DB = '/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker/music'
-ROOT = '/root/qclaw/tasks/lyrics-expert/lyrics'
+BASE = Path(__file__).resolve().parent
+DB = str(BASE.parent / 'music')
+ROOT = str(BASE / 'lyrics')
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
 WY_HEADERS = {'User-Agent': UA, 'Referer': 'https://music.163.com'}

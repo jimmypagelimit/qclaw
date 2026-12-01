@@ -8,7 +8,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 // 默认数据库路径（本地副本）
-const DEFAULT_DB_PATH = '/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker/_music_latest.db';
+const DEFAULT_DB_PATH = path.join(__dirname, '..', '..', 'music');
 
 let db: SqlJsDatabase | null = null;
 
