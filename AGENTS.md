@@ -10,18 +10,20 @@
 ## A项目（album-tracker）
 
 ### 项目信息
-- 地址：`/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker`
+- 地址：`/root/album-tracker`（2026-12-01 起与 `/root/qclaw` 同级；独立 Git 仓库，自用说明见该目录 `AGENTS.md`）
 - 运行地址：http://localhost:3456
 - 数据库文件：`music`（`_music_latest.db` 是指向它的符号链接）
 - 封面路径：`public/covers/` 目录下
+- 字体路径：`public/fonts/`（Cormorant Garamond / IBM Plex Sans 已本地化）
+- 歌词路径：`lyrics-expert/lyrics/`（旧 `/root/qclaw/tasks/lyrics-expert` 为兼容软链接）
 
 ### 启动方式
 ```bash
-cd /root/qclaw/tasks/2026-05-12-long-term-project/album-tracker && nohup node dist/server.js > /dev/null 2>&1 &
+cd /root/album-tracker && nohup node dist/server.js > /dev/null 2>&1 &
 ```
 
 ### 易错点
-1. 项目地址是 `/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker`，不是 `/root/qclaw/album-tracker`
+1. 项目地址是 `/root/album-tracker`，旧的 `tasks/2026-05-12-long-term-project/album-tracker` 路径已不存在
 2. 封面在 `public/covers/` 目录下，不是根目录的 `covers/` 目录
 3. `music` 文件是实际数据库，`_music_latest.db` 是符号链接
 4. 新入库专辑必须从网上搜索准确信息，不能凭推测填写
@@ -66,8 +68,8 @@ cd /root/qclaw/tasks/2026-05-12-long-term-project/album-tracker && nohup node di
 - 设计依据：`docs/功能设计说明书.md`（v0.2）
 
 ### 数据来源（已接音乐库）
-- `music` 库 `albums`/`tracks` → 专辑、曲目顺序、时长、`lyrics_lrc_path`（album-tracker 的 `music` 文件）
-- `/root/qclaw/tasks/lyrics-expert/lyrics/` → 抓下来的 `.lrc`（带时间标签）与 `.txt`（纯文本）
+- `music` 库 `albums`/`tracks` → 专辑、曲目顺序、时长、`lyrics_lrc_path`（`/root/album-tracker/music`）
+- `/root/album-tracker/lyrics-expert/lyrics/` → 抓下来的 `.lrc`（带时间标签）与 `.txt`（纯文本）；旧 `tasks/lyrics-expert` 路径是指向这里的兼容软链接
 - 路径全在 `src/config.js`，也可用环境变量覆盖：`MUSIC_DB` / `LYRICS_ROOT` / `LYRICS_STATE` / `PORT` / `HOST`
 
 ### 启动与使用
@@ -142,7 +144,7 @@ node test/parse.test.js               # 解析与时间轴用例
 - **繁转简必做**：zhconv（`/tmp/opencode/venv/bin/python`）；duration 统一毫秒，QQ `interval` 是秒×1000
 - **匹配**：先 艺人+专辑 双关键词严格，再退专辑精确 → 防同名误配
 - **坑**：RYM 403 反爬不可爬；Pitchfork 只评非中文专辑；style 仅非中文单值自动填
-- **写法**：直接改 `music` 文件 → 停服(pkill -x node)→改→重启；每张逐条 commit、幂等，可中断续跑
+- **写法**：直接改 `music` 文件 → 停服（ss -ltnp 定位 3456 PID 后 kill）→改→重启；每张逐条 commit、幂等，可中断续跑
 
 ### 查询专辑收听次数
 ```javascript
@@ -172,23 +174,23 @@ db.exec("SELECT album_id, COUNT(*) as cnt FROM listen_history WHERE album_id IN 
 - `source`：来源（如 opencode）
 
 ### 数据恢复（经验 2026-09-21 教训）
-- **恢复数据的首选 = git 提交记录**。git 仓库根是 `/root/qclaw`（不是 album-tracker 目录），`music` 数据库每次变更都有独立 commit，是天然的安全网。
+- **恢复数据的首选 = git 提交记录**。2026-12-01 起 album-tracker 是独立仓库，git 根为 `/root/album-tracker`；迁移前历史在 `/root/qclaw` 的 `f2c143c` 及更早提交。
 - 数据损坏时**不要**做低层页扫描/页抢救，直接按此流程恢复：
   1. 验证是否损坏：`python3 -c "import sqlite3;print(sqlite3.connect('music').execute('PRAGMA integrity_check').fetchone()[0])"`
-  2. 按时间倒序遍历 git 提交，取出每个提交的 music 文件检查完整性，找最近一个完好的：
-     `git -C /root/qclaw log --format="%h %ci %s" -- "tasks/2026-05-12-long-term-project/album-tracker/music"`
-     `git -C /root/qclaw show "COMMIT:tasks/2026-05-12-long-term-project/album-tracker/music" > /tmp/m.db`（注意 git 内路径带 `tasks/2026-05-12-long-term-project/album-tracker/` 前缀）
+  2. 按时间倒序遍历新仓库提交，取出每个提交的 music 文件检查完整性，找最近一个完好的：
+     `git -C /root/album-tracker log --format="%h %ci %s" -- music`
+     `git -C /root/album-tracker show "COMMIT:music" > /tmp/m.db`
   3. 用完好那份覆盖 `music`，若只缺最近未提交的少量变更（如刚入库的专辑/收听），用完好表交叉验证补齐即可。
 - 备份文件 `music.bak.pre_tracks` 等是辅助，git 才是主恢复源。
 - 2026-09-21 案例：HEAD(8a1c62c) 已带损，回退到 0a99970（9/17）完好，再补 9/18-9/20 新增的专辑。
 
 ### 批量补全专辑曲目（经验 2026-09）
-- **脚本**：`album-tracker/scripts/fill_missing_tracks.py`（批量）、`scripts/fix_tracks.py`（单张指定源，参数 `专辑id:源:引用ID`，源支持 qq/itunes/mb/ne）
+- **脚本**：`/root/album-tracker/scripts/fill_missing_tracks.py`（批量）、`/root/album-tracker/scripts/fix_tracks.py`（单张指定源，参数 `专辑id:源:引用ID`，源支持 qq/itunes/mb/ne）
 - **数据源优先级**：MusicBrainz release(mbid) → iTunes → QQ → 网易云；中文专辑优先 QQ/网易云，英文优先 iTunes/MusicBrainz
 - **duration 统一存毫秒**：iTunes `trackTimeMillis`、MusicBrainz `recording.length`、网易云 `duration` 是原生毫秒；QQ `interval` 是秒需 ×1000
 - **繁转简必做**：QQ/网易云元数据常为繁体。用 `/tmp/opencode/venv/bin/python` 运行脚本（含 zhconv，`s2()` 转换），系统 python 是 PEP 668 受限装不了包
 - **匹配策略**：先 专辑名+艺人 双关键词严格匹配，再退化为专辑名精确匹配（规范化后相等），防止同名专辑误配
-- **tracks 表无写 API**：必须先停服务器（`pkill -f "node dist/server.js"`），用 Python sqlite3 直改 `music` 文件，改完重启，否则不持久化
+- **tracks 表无写 API**：必须先停服务器（`ss -ltnp` 定位 3456 的 PID 后 `kill`），用 Python sqlite3 直改 `music` 文件，改完重启，否则不持久化
 - **曲目序号**：tracks 表有 UNIQUE(album_id, track_number, disc_number)；多碟专辑按 disc 分别从 1 编号，否则 IntegrityError
 - **可疑排查**：曲目数过少（<5）的专辑要核对是否真实（EP/单曲）或数据源残缺；同一专辑用两个独立源交叉验证最优
 
@@ -222,7 +224,7 @@ db.exec("SELECT album_id, COUNT(*) as cnt FROM listen_history WHERE album_id IN 
 1. **封面来源可靠吗？** — 必须从 iTunes/Deezer/网易云/MusicBrainz 获取，不能用百度百科
 2. **信息准确吗？** — 发行年份、流派、曲目数必须先搜索确认，不能凭记忆填写
 3. **繁简转换了吗？** — 繁体中文入库前必须转简体
-4. **数据库路径对吗？** — 是 `/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker/music`，不是其他位置
+4. **数据库路径对吗？** — 是 `/root/album-tracker/music`，不是其他位置
 5. **服务器重启了吗？** — sql.js 是内存数据库，写入后必须重启 server.js 才能持久化
 6. **用 API 还是直接 SQL？** — 优先用 API（POST/PUT /api/albums），API 不可用时才用 sql.js 直接操作
 
@@ -240,11 +242,12 @@ db.exec("SELECT album_id, COUNT(*) as cnt FROM listen_history WHERE album_id IN 
 
 ### 常用命令速查
 ```bash
-# 启动服务器
-cd /root/qclaw/tasks/2026-05-12-long-term-project/album-tracker && nohup node dist/server.js > /dev/null 2>&1 &
+# 启动服务器（项目已迁至与 qclaw 同级目录）
+cd /root/album-tracker && nohup node dist/server.js > /dev/null 2>&1 &
 
-# 停止服务器（注意：用 pkill -x node，不要用 pkill -f "node dist/server.js"——该模式会匹配并误杀执行它的 bash 自身）
-pkill -x node
+# 停止服务器（先定位 3456 的 PID，核实后只 kill 该 PID）
+ss -ltnp | grep ':3456'
+kill PID
 
 # 查询专辑
 node -e "const initSqlJs=require('sql.js');const fs=require('fs');async function main(){const SQL=await initSqlJs();const buf=fs.readFileSync('music');const db=new SQL.Database(buf);console.log(JSON.stringify(db.exec('SELECT album_id,album_name,artist FROM albums WHERE artist LIKE \"%关键词%\"')));}main();"
@@ -265,7 +268,7 @@ curl -s -o "public/covers/ID-艺术家-专辑名.jpg" "封面URL"
 以下根据本地代码与提交核对；涉及旧文档中数据库持久化、停服和随机种子的说明，以本节为准。
 
 ### A 项目：唱片档案界面
-- 2026-10-19 已改为侧边导航、收藏索引、统计侧栏和展开内页。维护前先读 `tasks/2026-05-12-long-term-project/album-tracker/docs/视觉改造说明.md`（相对 `/root/qclaw`）。
+- 2026-10-19 已改为侧边导航、收藏索引、统计侧栏和展开内页。维护前先读 `/root/album-tracker/docs/视觉改造说明.md`。
 - 页面入口是 `public/index.html`，样式按 `style.css` → `exhibition.css` → `layout.css` 加载，均在 `public/css/`；后面的样式会覆盖前面，调整布局前先定位实际生效规则。
 - 交互入口为 `public/js/app.js`；视觉调整须保留搜索、筛选、排序、分页、收听操作和歌词阅读。验证应覆盖桌面及手机宽度、展开详情、空结果和长专辑名；只看首页截图不足以验证交互。
 
@@ -283,7 +286,7 @@ curl -s -o "public/covers/ID-艺术家-专辑名.jpg" "封面URL"
 - 批量继续用 nohup 后台跑并核对产物数量；视频成功后原子替换目标文件。回归命令（在 V 项目目录）：`python3 -m unittest discover -s tests -p 'test*bg_v7.py' -v`。详细用法见该目录 `README.md`。
 
 ### 歌词补齐：避免错歌和假时间轴
-- 新版入口为 `/root/qclaw/tasks/lyrics-expert/fetch_lyrics_v3.py`。可先用 `--probe --limit 20` 只探测、不落盘；实际运行会直写音乐库，须遵守上述停服流程。
+- 新版入口为 `/root/album-tracker/lyrics-expert/fetch_lyrics_v3.py`。可先用 `--probe --limit 20` 只探测、不落盘；实际运行会直写音乐库，须遵守上述停服流程。
 - 搜索结果必须匹配目标曲目；匹配不到就换源或留空，禁止退回搜索结果第一首。Live、Demo、Remix 等版本共用歌词前要人工确认，搜索时剥离后缀不代表时间轴也能通用。
 - 只有含真实时间标签的歌词才可写为 `.lrc`；纯文本只写 `.txt`，不制造假 LRC。纯音乐、暂无歌词等占位内容不能当作有效歌词。
 - `tracks.lyrics_lrc_path` / `lyrics_text_path` 存相对歌词根目录的路径；重命名目录或文件时同步修正数据库引用，并检查文件实际存在。补齐保留已有有效字段，不因重新抓取清空它们。
@@ -291,3 +294,7 @@ curl -s -o "public/covers/ID-艺术家-专辑名.jpg" "封面URL"
 ### lyricsscroll 是独立子模块
 - `/root/qclaw/lyricsscroll` 已通过 `.gitmodules` 纳入 qclaw，是独立 Git 仓库。修改后先在子模块提交并推送，再在父仓库提交、推送更新后的引用。
 - 父仓库状态显示 `m lyricsscroll` 表示子模块内部还有修改；父仓库提交不能代替子模块提交，操作前先检查两边状态，避免混入既有工作。
+
+### 2026-12-01 album-tracker 项目提升
+- A 项目已从 `/root/qclaw/tasks/2026-05-12-long-term-project/album-tracker` 迁至 `/root/album-tracker`，与 `/root/qclaw` 同级，成为独立 Git 仓库。
+- 旧 tasks 路径不再存在；qclaw 仅保留迁移前历史与其它项目。album-tracker 的维护说明以 `/root/album-tracker/AGENTS.md` 为准。
